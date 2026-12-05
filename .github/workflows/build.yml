@@ -34,10 +34,14 @@ jobs:
           cat > .config <<'EOF'
           CONFIG_TARGET_mediatek=y
           CONFIG_TARGET_mediatek_filogic=y
-          CONFIG_TARGET_mediatek_filogic_DEVICE_cudy_wbr3000uax-v1-ubootmod=y
           CONFIG_PACKAGE_usteer=m
           EOF
           make defconfig
+
+      - name: Install build tools
+        run: |
+          cd openwrt
+          make tools/install -j"$(nproc)" V=s
 
       - name: Build usteer
         run: |
